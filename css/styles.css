@@ -150,6 +150,62 @@ a:hover {
   display: inline-block;
 }
 
+.btn-secondary.btn-small {
+  font: 600 13.5px 'Public Sans', sans-serif;
+  padding: 11px 20px;
+}
+
+/* Consent banner */
+
+.consent-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: #0d0d0d;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  padding: 18px 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.consent-text {
+  margin: 0;
+  flex: 1 1 420px;
+  font: 400 13.5px/1.6 'Public Sans', sans-serif;
+  color: rgba(255, 255, 255, .72);
+}
+
+.consent-link {
+  font: 600 13px 'Public Sans', sans-serif;
+  color: #f5a83c;
+  white-space: nowrap;
+}
+
+.consent-actions {
+  display: flex;
+  gap: 10px;
+  flex: none;
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .consent-banner {
+    padding: 16px 20px;
+  }
+  .consent-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+  .consent-actions button {
+    flex: 1;
+    text-align: center;
+  }
+}
+
 /* Hero */
 
 .hero {
