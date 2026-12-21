@@ -56,7 +56,7 @@
     var text = document.createElement("p");
     text.className = "consent-text";
     text.textContent =
-      "Kami menggunakan cookie untuk analitik dan pengukuran iklan Google.";
+      "Kami memakai cookie untuk meningkatkan layanan dan mengukur iklan Google.";
     banner.appendChild(text);
 
     var link = document.createElement("a");
