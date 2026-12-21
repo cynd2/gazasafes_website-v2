@@ -2,6 +2,9 @@
   "use strict";
 
   var STORAGE_KEY = "gazasafes_consent";
+  // Raise this when the purpose of consent changes, so earlier approvals are
+  // asked again. Version 2 added Google Ads.
+  var CONSENT_VERSION = 2;
 
   function getStored() {
     try {
@@ -14,7 +17,7 @@
 
   function setStored(accepted) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ accepted: accepted, ts: new Date().toISOString() }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ accepted: accepted, version: CONSENT_VERSION, ts: new Date().toISOString() }));
     } catch (e) {
       // storage blocked (private mode, cookies disabled) — consent choice
       // just won't persist across reloads, banner will ask again next visit
@@ -23,11 +26,14 @@
 
   function isAccepted() {
     var stored = getStored();
-    return !!(stored && stored.accepted === true);
+    return !!(stored && stored.accepted === true && stored.version === CONSENT_VERSION);
   }
 
   function hasDecided() {
-    return getStored() !== null;
+    var stored = getStored();
+    if (!stored) return false;
+    // A refusal still stands; only an approval of older wording is asked again.
+    return stored.accepted !== true || stored.version === CONSENT_VERSION;
   }
 
   function dispatchChange(accepted) {
@@ -50,7 +56,7 @@
     var text = document.createElement("p");
     text.className = "consent-text";
     text.textContent =
-      "Kami mencatat halaman yang Anda kunjungi dan tombol yang Anda klik di situs ini untuk analitik internal, guna memahami dan meningkatkan layanan. Data ini tersimpan di server kami sendiri dan tidak dibagikan ke pihak ketiga.";
+      "Kami mencatat halaman yang Anda kunjungi dan tombol yang Anda klik untuk analitik internal. Kami juga memakai tag Google Ads untuk mengukur hasil iklan, sehingga Google menerima data kunjungan dan dapat menyimpan cookie di perangkat Anda. Keduanya hanya aktif jika Anda memilih Terima.";
     banner.appendChild(text);
 
     var link = document.createElement("a");
