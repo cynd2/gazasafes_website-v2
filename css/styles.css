@@ -192,6 +192,14 @@ a:hover {
   margin-left: auto;
 }
 
+.consent-actions button {
+  cursor: pointer;
+}
+
+.consent-decline {
+  background: transparent;
+}
+
 @media (max-width: 640px) {
   .consent-banner {
     padding: 16px 20px;
