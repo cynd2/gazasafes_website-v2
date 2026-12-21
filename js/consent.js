@@ -56,7 +56,7 @@
     var text = document.createElement("p");
     text.className = "consent-text";
     text.textContent =
-      "Kami mencatat halaman yang Anda kunjungi dan tombol yang Anda klik untuk analitik internal. Kami juga memakai tag Google Ads untuk mengukur hasil iklan, sehingga Google menerima data kunjungan dan dapat menyimpan cookie di perangkat Anda. Keduanya hanya aktif jika Anda memilih Terima.";
+      "Kami menggunakan cookie untuk analitik dan pengukuran iklan Google.";
     banner.appendChild(text);
 
     var link = document.createElement("a");
