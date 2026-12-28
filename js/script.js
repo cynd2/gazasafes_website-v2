@@ -26,6 +26,9 @@ document.addEventListener('DOMContentLoaded', () => {
       Madiun: 'Brankas GAZASAFES Madiun',
       Kediri: 'Brankas Murah Kediri',
       Mojokerto: 'Saiful Brankas Mojokerto, Jl. Kartini Stand Utara Lapangan, Seduri, Mojosari, Kabupaten Mojokerto',
+      Kudus: 'Pusat Brankas Berkualitas Kuat Aman, Jl. Jend. Sudirman No.37B, Barongan, Kec. Kota Kudus, Kabupaten Kudus, Jawa Tengah 59312',
+      Pasuruan: 'Brankas Murah, Dusun Krajan, Karang Kliwon, Kec. Grati, Pasuruan, Jawa Timur 67184',
+      Solo: 'Jl. Kariyo Tamat, Bacak RT 03 RW 01, Desa Kemasan, Kec. Polokarto, Sukoharjo, Jawa Tengah (depan SMP Al Amaanah Polokarto)',
     };
 
     const setActiveCity = (city) => {
